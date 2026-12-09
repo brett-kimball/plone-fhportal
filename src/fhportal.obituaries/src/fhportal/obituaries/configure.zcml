@@ -44,6 +44,12 @@
       handler=".upgrades.reload_types"
       />
 
+  <subscriber
+      for=".content.obituary.IObituary
+           Products.DCWorkflow.interfaces.IAfterTransitionEvent"
+      handler=".handlers.obituary_state_changed"
+      />
+
   <!-- Catalog indexers -->
   <adapter factory=".indexers.obit_publication_id" name="obit_publication_id" />
   <adapter factory=".indexers.obit_sort_name" name="obit_sort_name" />
