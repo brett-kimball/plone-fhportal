@@ -41,3 +41,16 @@ lib/
 local/
 
 .idea/
+
+# secrets and runtime files (never commit)
+secret*.cfg
+.env
+.env.*
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+credentials*
+disable
+backup/
