@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<object name="portal_catalog">
+  <index name="obit_publication_id" remove="True" />
+  <index name="obit_sort_name" remove="True" />
+  <index name="obit_death_date" remove="True" />
+  <index name="obit_last_event" remove="True" />
+  <column value="publication_id" remove="True" />
+  <column value="first_name" remove="True" />
+  <column value="middle_name" remove="True" />
+  <column value="last_name" remove="True" />
+  <column value="suffix" remove="True" />
+  <column value="birth_date" remove="True" />
+  <column value="death_date" remove="True" />
+  <column value="hide_dob" remove="True" />
+  <column value="home_city" remove="True" />
+  <column value="home_state" remove="True" />
+</object>

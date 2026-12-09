@@ -1,0 +1,23 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:browser="http://namespaces.zope.org/browser"
+    i18n_domain="fhportal.obituaries"
+    >
+
+  <browser:page
+      name="view"
+      for="fhportal.obituaries.content.obituary.IObituary"
+      class=".views.ObituaryView"
+      template="templates/obituary_view.pt"
+      permission="zope2.View"
+      />
+
+  <browser:page
+      name="view"
+      for="fhportal.obituaries.content.video.IVideo"
+      class=".views.VideoView"
+      template="templates/video_view.pt"
+      permission="zope2.View"
+      />
+
+</configure>

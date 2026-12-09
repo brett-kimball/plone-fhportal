@@ -1,0 +1,65 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      metal:use-macro="context/main_template/macros/master"
+      i18n:domain="fhportal.obituaries">
+<body>
+<metal:content-core fill-slot="content-core">
+  <div class="obituary">
+
+    <p class="obituary-dates">
+      <span class="obituary-birth" tal:condition="view/birth_text"
+            tal:content="view/birth_text">March 4, 1940</span>
+      <span class="obituary-separator"
+            tal:condition="python: view.birth_text() and view.death_text()">&#8211;</span>
+      <span class="obituary-death" tal:condition="view/death_text"
+            tal:content="view/death_text">June 1, 2026</span>
+    </p>
+
+    <p class="obituary-residence" tal:condition="view/residence"
+       tal:content="view/residence">Marysville, OH</p>
+
+    <div class="obituary-text" tal:condition="context/text|nothing"
+         tal:content="structure context/text/output">Obituary text</div>
+
+    <section class="obituary-videos" tal:define="videos view/videos"
+             tal:condition="videos">
+      <h2 i18n:translate="">Video</h2>
+      <tal:video repeat="video videos">
+        <div class="obituary-video">
+          <h3 tal:content="video/Title">Service recording</h3>
+          <iframe tal:condition="video/embed_src"
+                  tal:attributes="src video/embed_src; title video/Title"
+                  loading="lazy" width="640" height="360"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+                  allowfullscreen=""></iframe>
+        </div>
+      </tal:video>
+    </section>
+
+    <section class="obituary-events" tal:define="events view/events"
+             tal:condition="events">
+      <h2 i18n:translate="">Services</h2>
+      <ul>
+        <li tal:repeat="event events">
+          <a tal:attributes="href event/absolute_url"
+             tal:content="event/Title">Visitation</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="obituary-photos" tal:define="photos view/photos"
+             tal:condition="photos">
+      <h2 i18n:translate="">Photos</h2>
+      <tal:photo repeat="photo photos">
+        <img tal:attributes="src string:${photo/absolute_url}/@@images/image/preview;
+                             alt photo/Title" loading="lazy" />
+      </tal:photo>
+    </section>
+
+  </div>
+</metal:content-core>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<object name="portal_catalog">
+
+  <!-- Identity of the caseman publication this obituary came from (text, so
+       REST @search?obit_publication_id=101 matches) -->
+  <index name="obit_publication_id" meta_type="FieldIndex">
+    <indexed_attr value="obit_publication_id" />
+  </index>
+
+  <!-- "last first middle", lowercased, for alphabetical listings -->
+  <index name="obit_sort_name" meta_type="FieldIndex">
+    <indexed_attr value="obit_sort_name" />
+  </index>
+
+  <index name="obit_death_date" meta_type="DateIndex">
+    <property name="index_naive_time_as_local">True</property>
+  </index>
+
+  <!-- Latest end of the obituary's Event children -->
+  <index name="obit_last_event" meta_type="DateIndex">
+    <property name="index_naive_time_as_local">True</property>
+  </index>
+
+  <!-- Columns so listings can render from catalog brains -->
+  <column value="publication_id" />
+  <column value="first_name" />
+  <column value="middle_name" />
+  <column value="last_name" />
+  <column value="suffix" />
+  <column value="birth_date" />
+  <column value="death_date" />
+  <column value="hide_dob" />
+  <column value="home_city" />
+  <column value="home_state" />
+
+</object>

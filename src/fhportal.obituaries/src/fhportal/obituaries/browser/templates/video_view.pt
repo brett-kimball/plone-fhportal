@@ -1,0 +1,18 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      metal:use-macro="context/main_template/macros/master"
+      i18n:domain="fhportal.obituaries">
+<body>
+<metal:content-core fill-slot="content-core">
+  <p class="video-kind" tal:condition="view/is_livestream" i18n:translate="">Livestream</p>
+  <iframe tal:condition="view/embed_src"
+          tal:attributes="src view/embed_src; title context/Title"
+          loading="lazy" width="640" height="360"
+          allow="autoplay; fullscreen; picture-in-picture"
+          sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+          allowfullscreen=""></iframe>
+</metal:content-core>
+</body>
+</html>

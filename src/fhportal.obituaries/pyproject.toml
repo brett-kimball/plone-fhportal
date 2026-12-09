@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fhportal.obituaries"
+version = "1.0.0.dev0"
+description = "Obituary and Video content types for the FH Portal Plone sites, published from caseman."
+readme = "README.rst"
+requires-python = ">=3.10"
+license = {text = "GPL-2.0-only"}
+classifiers = [
+    "Environment :: Web Environment",
+    "Framework :: Plone",
+    "Framework :: Plone :: Addon",
+    "Framework :: Plone :: 6.2",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "Products.CMFPlone",
+    "plone.base",
+    "plone.api",
+    "plone.app.contenttypes",
+    "plone.app.dexterity",
+    "plone.indexer",
+    "plone.supermodel",
+    "zope.interface",
+    "zope.schema",
+]
+
+[project.optional-dependencies]
+test = [
+    "plone.app.testing",
+    "plone.restapi",
+]
+
+[project.entry-points."z3c.autoinclude.plugin"]
+target = "plone"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]

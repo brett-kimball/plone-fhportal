@@ -1,0 +1,13 @@
+<configure xmlns="http://namespaces.zope.org/zope">
+
+  <permission
+      id="fhportal.obituaries.AddObituary"
+      title="fhportal.obituaries: Add Obituary"
+      />
+
+  <permission
+      id="fhportal.obituaries.AddVideo"
+      title="fhportal.obituaries: Add Video"
+      />
+
+</configure>

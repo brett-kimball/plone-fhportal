@@ -1,0 +1,70 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="fhportal.obituaries"
+    >
+
+  <include package="plone.app.dexterity" />
+  <include package="plone.app.contenttypes" />
+
+  <include file="permissions.zcml" />
+  <include package=".browser" />
+
+  <genericsetup:registerProfile
+      name="default"
+      title="FH Portal Obituaries"
+      description="Obituary and Video content types, catalog indexes and the /obituaries folder."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/default"
+      post_handler=".setuphandlers.post_install"
+      />
+
+  <genericsetup:registerProfile
+      name="uninstall"
+      title="FH Portal Obituaries (uninstall)"
+      description="Removes the catalog indexes and, when no obituaries or videos exist, the content types."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/uninstall"
+      post_handler=".setuphandlers.post_uninstall"
+      />
+
+  <genericsetup:upgradeStep
+      title="Use newspaper and camera-video icons for Obituary and Video"
+      profile="fhportal.obituaries:default"
+      source="1000"
+      destination="1001"
+      handler=".upgrades.reload_types"
+      />
+
+  <genericsetup:upgradeStep
+      title="Add tags and related items to Obituary"
+      profile="fhportal.obituaries:default"
+      source="1001"
+      destination="1002"
+      handler=".upgrades.reload_types"
+      />
+
+  <!-- Catalog indexers -->
+  <adapter factory=".indexers.obit_publication_id" name="obit_publication_id" />
+  <adapter factory=".indexers.obit_sort_name" name="obit_sort_name" />
+  <adapter factory=".indexers.obit_death_date" name="obit_death_date" />
+  <adapter factory=".indexers.obit_last_event" name="obit_last_event" />
+
+  <!-- Keep obit_last_event current when Events under an obituary change -->
+  <subscriber
+      for="plone.app.contenttypes.interfaces.IEvent
+           zope.lifecycleevent.interfaces.IObjectAddedEvent"
+      handler=".handlers.event_changed"
+      />
+  <subscriber
+      for="plone.app.contenttypes.interfaces.IEvent
+           zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+      handler=".handlers.event_changed"
+      />
+  <subscriber
+      for="plone.app.contenttypes.interfaces.IEvent
+           zope.lifecycleevent.interfaces.IObjectRemovedEvent"
+      handler=".handlers.event_removed"
+      />
+
+</configure>
