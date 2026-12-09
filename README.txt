@@ -106,6 +106,9 @@ Versions
 
 We support the following versions of Plone:
 
+- `6.2.1 <https://raw.githubusercontent.com/starzel/buildout/6.2.1/linkto/base.cfg>`_ (Python 3)
+- `6.2.0 <https://raw.githubusercontent.com/starzel/buildout/6.2.0/linkto/base.cfg>`_ (Python 3)
+- `6.1.4 <https://raw.githubusercontent.com/starzel/buildout/6.1.4/linkto/base.cfg>`_ (Python 3)
 - `6.1.3 <https://raw.githubusercontent.com/starzel/buildout/6.1.3/linkto/base.cfg>`_ (Python 3)
 - `6.1.2 <https://raw.githubusercontent.com/starzel/buildout/6.1.2/linkto/base.cfg>`_ (Python 3)
 - `6.1.1 <https://raw.githubusercontent.com/starzel/buildout/6.1.1/linkto/base.cfg>`_ (Python 3)
@@ -415,9 +418,6 @@ stacktrace
 
 pre-commit
     This installs a pre-commit-hook that runs several code analysis tests including black.
-
-mrbob
-    This part adds `bobtemplates.plone <https://github.com/collective/bobtemplates.plone>`_ to simplify the creation of new addons.
 
 test
     Run tests for your test-eggs
